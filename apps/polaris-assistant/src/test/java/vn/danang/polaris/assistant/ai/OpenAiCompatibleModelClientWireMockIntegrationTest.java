@@ -79,6 +79,17 @@ class OpenAiCompatibleModelClientWireMockIntegrationTest {
         rootLogger.detachAppender(logs);
     }
 
+    /**
+     * Snapshot of the captured events. The appender sits on ROOT, so other threads in the same JVM (for example
+     * Redis reconnects from other test contexts) append while a test reads; {@code doAppend} holds the appender's
+     * lock, so copying under it avoids a ConcurrentModificationException.
+     */
+    private List<ILoggingEvent> loggedEvents() {
+        synchronized (logs) {
+            return List.copyOf(logs.list);
+        }
+    }
+
     // ---- F1 ---------------------------------------------------------------------------------------------------
 
     @Test
@@ -116,7 +127,7 @@ class OpenAiCompatibleModelClientWireMockIntegrationTest {
 
         assertThat(response.toolCalls()).hasSize(1);
         assertThat(response.toolCalls().get(0).args()).isEmpty();
-        assertThat(logs.list).anySatisfy(event -> {
+        assertThat(loggedEvents()).anySatisfy(event -> {
             assertThat(event.getLevel().toString()).isEqualTo("WARN");
             assertThat(event.getFormattedMessage()).contains("get_weather");
         });
@@ -131,7 +142,7 @@ class OpenAiCompatibleModelClientWireMockIntegrationTest {
 
         assertThat(response.text()).doesNotContain(REASONING_MARKER);
         assertThat(response.toString()).doesNotContain(REASONING_MARKER);
-        assertThat(logs.list).noneSatisfy(event -> assertThat(event.getFormattedMessage()).contains(REASONING_MARKER));
+        assertThat(loggedEvents()).noneSatisfy(event -> assertThat(event.getFormattedMessage()).contains(REASONING_MARKER));
     }
 
     @Test
@@ -257,7 +268,7 @@ class OpenAiCompatibleModelClientWireMockIntegrationTest {
         client.generateResponse(List.of(user("Hi")), List.of());
 
         wireMock.verify(postRequestedFor(urlEqualTo(PATH)).withHeader("Authorization", equalTo("Bearer secret-key")));
-        assertThat(logs.list).noneSatisfy(event -> assertThat(event.getFormattedMessage()).contains("secret-key"));
+        assertThat(loggedEvents()).noneSatisfy(event -> assertThat(event.getFormattedMessage()).contains("secret-key"));
     }
 
     @Test
@@ -287,7 +298,7 @@ class OpenAiCompatibleModelClientWireMockIntegrationTest {
                     assertThat(e.retryAfter()).contains(java.time.Duration.ofSeconds(7));
                     assertThat(e.getMessage()).doesNotContain("secret upstream detail");
                 });
-        assertThat(logs.list).noneSatisfy(event -> assertThat(event.getFormattedMessage()).contains("secret upstream detail"));
+        assertThat(loggedEvents()).noneSatisfy(event -> assertThat(event.getFormattedMessage()).contains("secret upstream detail"));
     }
 
     @Test
