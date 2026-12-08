@@ -97,7 +97,11 @@ class QwenHealthIndicatorIntegrationTest {
         wireMock.verify(getRequestedFor(urlEqualTo("/v1/models"))
                 .withHeader("Authorization", equalTo("Bearer " + SECRET)));
         assertThat(health.getDetails().toString()).doesNotContain(SECRET);
-        assertThat(logs.list).noneMatch(e -> e.getFormattedMessage().contains(SECRET));
+        List<ILoggingEvent> events;
+        synchronized (logs) { // doAppend holds the appender's lock; other threads log to ROOT too
+            events = List.copyOf(logs.list);
+        }
+        assertThat(events).noneMatch(e -> e.getFormattedMessage().contains(SECRET));
     }
 
     @Test
