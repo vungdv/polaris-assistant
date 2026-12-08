@@ -1,29 +1,13 @@
-# Polaris Documentation
+# Polaris documentation
 
-Documentation is organized around three questions: **what/why**, **how**, and **how to run**.
+The docs answer three questions. Start with the one you have:
 
-```
-                          SYSTEM KNOWLEDGE
-                               │
-              ┌────────────────┼────────────────┐
-              │                │                 │
-           BUSINESS         TECHNICAL        OPERATIONS
-              │                │                 │
-           WHAT/WHY           HOW           HOW TO RUN
-```
+| Question | Where |
+|:--|:--|
+| What does Polaris do, for whom, and what is planned? | [specs/README.md](specs/README.md): the big picture, then one folder per capability with `1.requirements.md`, `2.design.md` and `3.tasks.md` |
+| How is it built, what must it guarantee, and what is at risk? | [architecture/README.md](architecture/README.md): arc42 §1–12, with [quality requirements](architecture/quality/), [risks and technical debt](architecture/risks.md) and [decisions](architecture/decisions/) |
+| How do I run and fix it? | [operations/](operations/): runbooks and the metrics inventory |
 
-## [Business](business/) — what & why
-Domain processes, product requirements, and use cases. Read this to understand the problem being solved and for whom.
-- [Business processes](business/README.md) — domain flows (e.g. shopper search & order placement)
-- [Product Requirements (PRDs)](business/prds/) — personas, use cases, acceptance criteria
+Capabilities: [catalog](specs/catalog/1.requirements.md), [orders](specs/orders/1.requirements.md), [assistant](specs/assistant/1.requirements.md), [fulfilment](specs/fulfilment/1.requirements.md), [notifications](specs/notifications/1.requirements.md) (planned).
 
-## [Technical](technical/) — how
-Architecture, decisions, data, and implementation. Read this to understand how the system is built.
-- [Architecture Decision Records (ADRs)](technical/decisions/) — why a given technical approach was chosen
-- [Architecture & design docs](technical/architecture/) — sequence diagrams and component design
-- [Event Models](technical/event-models/) — Command/Event/Read-Model breakdowns of individual use cases (especially exception paths), including as-designed vs. as-built gaps
-- [Work Orders](technical/work-orders/) — vertically-sliced implementation task specs
-- [Data](technical/data/) — schema and seed data
-
-## [Operations](operations/) — how to run
-Deployment, monitoring, and runbooks. Read this to run, observe, and recover the system in production.
+How to write and change these docs: [WRITING-RULES.md](WRITING-RULES.md).

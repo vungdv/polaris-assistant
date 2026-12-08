@@ -1,4 +1,4 @@
-.PHONY: seed-shoppers chat-scenarios pull build up up-dev-ports down validate-docs setup-hooks render-bpmn test test-unit test-integration sonar-up sonar sonar-down test-rules test-perf test-concurrency e2e-fulfilment e2e-fulfilment gcx gcx-exec status playwright-ui playwright-close run run-assistant run-fulfilment verify-fulfilment-image clean polaris-sql kafka-topics kafka-tail kafka-cluster kafka-offsets kafka-groups kafka-leaders k8s-tools k8s-validate k8s-up k8s-down k8s-smoke k8s-images k8s-e2e-fulfilment k8s-kafka-topics k8s-kafka-tail k8s-kafka-cluster k8s-kafka-offsets k8s-kafka-groups k8s-kafka-leaders
+.PHONY: seed-shoppers chat-scenarios pull build up up-dev-ports down validate-docs setup-hooks test test-unit test-integration sonar-up sonar sonar-down test-rules test-perf test-concurrency e2e-fulfilment e2e-fulfilment gcx gcx-exec status playwright-ui playwright-close run run-assistant run-fulfilment verify-fulfilment-image clean polaris-sql kafka-topics kafka-tail kafka-cluster kafka-offsets kafka-groups kafka-leaders k8s-tools k8s-validate k8s-up k8s-down k8s-smoke k8s-images k8s-e2e-fulfilment k8s-kafka-topics k8s-kafka-tail k8s-kafka-cluster k8s-kafka-offsets k8s-kafka-groups k8s-kafka-leaders
 
 run:
 	mvn spring-boot:run -pl apps/polaris
@@ -29,7 +29,7 @@ status:
 	docker compose ps
 restart-%:
 	docker compose restart $*
-# Test stages (docs/development/testing-strategy.md §4): unit = *Test (surefire), integration = *IntegrationTest (failsafe, needs Docker)
+# Test stages (docs/architecture/quality/maintainability.md#testing-strategy): unit = *Test (surefire), integration = *IntegrationTest (failsafe, needs Docker)
 test:
 	mvn clean verify
 test-unit:
@@ -71,10 +71,6 @@ validate-docs:
 	node scripts/validate-mermaid.mjs --all
 setup-hooks:
 	node scripts/validate-mermaid.mjs --install-git-hook
-render-bpmn:
-	node scripts/render-bpmn-diagram.mjs --all
-render-bpmn-%:
-	node scripts/render-bpmn-diagram.mjs docs/business/bpmn/$*.bpmn
 polaris-sql:
 	docker compose exec polaris-db psql -U polaris -d polaris
 KAFKA_BIN := /opt/kafka/bin

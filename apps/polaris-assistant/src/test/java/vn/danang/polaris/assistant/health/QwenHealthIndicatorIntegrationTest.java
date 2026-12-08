@@ -41,7 +41,7 @@ import vn.danang.polaris.assistant.config.QwenProperties;
 class QwenHealthIndicatorIntegrationTest {
 
     private static final Path MODELS = Path
-            .of("../../docs/development/plan/qwen-model-client-fixtures/models.response.json");
+            .of("src/test/resources/qwen-fixtures/models.response.json");
     private static final String SECRET = "sk-secret-health-key";
 
     @RegisterExtension
