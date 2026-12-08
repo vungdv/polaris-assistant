@@ -73,7 +73,7 @@ These concise guidelines capture the repo-specific architectural patterns, opera
 
 ## 4. Testability & Verification Strategy
 
-Verification follows a strict multi-tier hierarchy. The tiers below are defined by tool; what each kind of test is *for*, where it lives and how it is named is defined in the [Testing Strategy](docs/development/testing-strategy.md) (scope × aspect matrix, one purpose per test, push tests down).
+Verification follows a strict multi-tier hierarchy. The tiers below are defined by tool; what each kind of test is *for*, where it lives and how it is named is defined in the [Testing Strategy](docs/architecture/quality/maintainability.md#testing-strategy) (scope × aspect matrix, one purpose per test, push tests down).
 
 - **Tier 1: Automated Unit & Integration Tests**:
   - Run `make test-unit` while iterating and `make test` (`mvn clean verify`, unit then integration, needs Docker) before completing any slice. Per module: `mvn test -pl apps/polaris`.
@@ -114,5 +114,5 @@ Verification follows a strict multi-tier hierarchy. The tiers below are defined 
 
 When collaborating as a human engineer or autonomous AI agent fleet, maintain clear boundaries and active feedback loops:
 - **`coordinator-agent`**: Mediates delivery, preserves role focus, and facilitates bidirectional feedback between `arch-agent` and `domain-dev-agent` without prompt bleed.
-- **`arch-agent`**: Owns the high-level big picture: defines business value, acceptance criteria, PRDs (`docs/business/prds/`), ADRs (`docs/technical/decisions/`), interface contracts, and Slice Work Orders (`WO-xxx`). Conducts dual-tier verification audits and business sign-off.
+- **`arch-agent`**: Owns the high-level big picture: defines business value, EARS requirements (`docs/specs/<capability>/1.requirements.md`), ADRs (`docs/architecture/decisions/`), interface contracts (`2.design.md`), and tasks (`3.tasks.md`). Conducts dual-tier verification audits and business sign-off.
 - **`domain-dev-agent`**: Focuses on tightly scoped, bite-sized vertical slices within a single bounded context according to the work order. Provides bottom-up feedback on task sizing, missing infrastructure, or contract friction.

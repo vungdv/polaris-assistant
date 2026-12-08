@@ -45,7 +45,7 @@ import vn.danang.polaris.assistant.entity.MessageRole;
  */
 class OpenAiCompatibleModelClientWireMockIntegrationTest {
 
-    private static final Path FIXTURES = Path.of("../../docs/development/plan/qwen-model-client-fixtures");
+    private static final Path FIXTURES = Path.of("src/test/resources/qwen-fixtures");
     private static final String PATH = "/v1/chat/completions";
     private static final ObjectMapper JSON = new ObjectMapper();
     /** Start of the (truncated) reasoning in text.response.json; must never surface anywhere. */

@@ -1,6 +1,6 @@
 ---
 name: execute-plan
-description: Executes a development plan from docs/development/plan/ in the plan's slice order, trunk-based, tracking progress in the plan's Slice Tracker. By default runs the next slice and leaves its PR unmerged; `--all` runs the whole plan. e.g. `/execute-plan docs/development/plan/<plan>.md [--all]`.
+description: Executes a capability's task list (docs/specs/<capability>/3.tasks.md) in its slice order, trunk-based, tracking progress in the plan's Slice Tracker. By default runs the next slice and leaves its PR unmerged; `--all` runs the whole plan. e.g. `/execute-plan docs/specs/<capability>/3.tasks.md [--all]`.
 argument-hint: <path-to-plan-file> [--all]
 ---
 
@@ -17,11 +17,10 @@ Arguments: `$ARGUMENTS`
 
 Before doing anything else, validate the input:
 
-1. **Missing argument** — if no path was given, STOP. Do not guess or pick a plan yourself. List the files in
-   `docs/development/plan/` and ask the user which one to execute.
-2. **File not found** — if the path does not exist (also try resolving it relative to `docs/development/plan/`),
-   STOP and report the path you tried, plus the available plans in `docs/development/plan/`.
-3. **Not a plan** — if the file is not a Markdown file under `docs/development/plan/`, or it contains no
+1. **Missing argument** — if no path was given, STOP. Do not guess or pick a plan yourself. List the `docs/specs/*/3.tasks.md` files and ask the user which one to execute.
+2. **File not found** — if the path does not exist (also try `docs/specs/<argument>/3.tasks.md`),
+   STOP and report the path you tried, plus the available `docs/specs/*/3.tasks.md` files.
+3. **Not a plan** — if the file is not a `3.tasks.md` under `docs/specs/`, or it contains no
    identifiable slices, STOP and tell the user why it was rejected.
 4. **Unknown option** — anything other than `--all` after the path: STOP and show the usage.
 
@@ -31,7 +30,7 @@ source of truth for slices, ordering, and acceptance criteria. Never execute wor
 ## Slice Tracker
 
 Progress and order live in the [plan] itself, in a **Slice Tracker** table. Example:
-[`order-notifications-and-fulfilment/01-outbox-event-publishing.md`](../../../docs/development/plan/order-notifications-and-fulfilment/01-outbox-event-publishing.md).
+[`assistant/3.tasks.md`](../../../docs/specs/assistant/3.tasks.md).
 
 | # | Slice | Title | Status | External | Branch | PR | Notes |
 |:--|:--|:--|:--|:--|:--|:--|:--|

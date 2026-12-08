@@ -1,6 +1,6 @@
 # Kubernetes deployment
 
-Manifests and tooling for running Polaris on Kubernetes ([ADR-0021](../../docs/technical/decisions/0021-kubernetes-deployment-platform.md), [plan](../../docs/development/plan/k8s-deployment.md)). Compose stays the inner-loop environment.
+Manifests and tooling for running Polaris on Kubernetes ([ADR-0021](../../docs/architecture/decisions/0021-kubernetes-deployment-platform.md); open work is risk [R-16](../../docs/architecture/risks.md)). Compose stays the inner-loop environment.
 
 | Path | Contents |
 |:--|:--|
